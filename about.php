@@ -7,7 +7,7 @@ $stats = rows('SELECT * FROM stats WHERE status = 1 ORDER BY sort_order, id LIMI
 
 $pageTitle = 'About';
 require __DIR__ . '/includes/header.php';
-page_hero('// about bisoft', setting('about_title'), setting('site_tagline'), ['about' => null]);
+page_hero('About Bisoft', setting('about_title'), setting('site_tagline'), ['about' => null]);
 ?>
 
 <section class="section pt-0">
@@ -32,7 +32,7 @@ page_hero('// about bisoft', setting('about_title'), setting('site_tagline'), ['
 
 <section class="section">
   <div class="container">
-    <?php section_head('// values', 'What we optimise for.', '', 'center'); ?>
+    <?php section_head('Values', 'What we optimise for.', '', 'center'); ?>
     <div class="values">
       <?php foreach ([
         ['ri-shield-check-line', 'Reliability first', 'Stable, tested systems that keep running long after launch day.'],
@@ -49,7 +49,7 @@ page_hero('// about bisoft', setting('about_title'), setting('site_tagline'), ['
 <?php if ($team): ?>
 <section class="section">
   <div class="container">
-    <?php section_head('// crew', 'The people behind the code.', '', 'center'); ?>
+    <?php section_head('Our team', 'The people behind the code.', '', 'center'); ?>
     <div class="team-grid">
       <?php foreach ($team as $m): ?>
         <div class="card spot member reveal">

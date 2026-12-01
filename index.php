@@ -15,49 +15,45 @@ require __DIR__ . '/includes/header.php';
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <canvas id="netCanvas" class="hero-canvas" aria-hidden="true"></canvas>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow hero-in"><i class="dot"></i><?= e(setting('hero_eyebrow')) ?></span>
-      <h1 class="display hero-in"><?= e(setting('hero_title')) ?></h1>
+      <span class="eyebrow hero-in"><?= e(setting('hero_eyebrow')) ?></span>
+      <h1 class="display hero-in"><?= emph(setting('hero_title')) ?></h1>
       <?php if ($rotating): ?>
-        <p class="hero-type mono hero-in">
-          <span class="prompt">$ build --target</span>
-          <span class="type" data-words="<?= e(json_encode($rotating)) ?>"><?= e($rotating[0]) ?></span><span class="caret"></span>
+        <p class="hero-rotate hero-in">Specialists in
+          <span class="rot" data-words="<?= e(json_encode($rotating)) ?>"><?= e($rotating[0]) ?></span>
         </p>
       <?php endif; ?>
       <p class="lead hero-in"><?= e(setting('hero_subtitle')) ?></p>
       <div class="btn-row hero-in">
-        <a href="<?= url('contact.php') ?>" class="btn btn-primary btn-lg magnetic">Start a project <i class="ri-arrow-right-up-line"></i></a>
-        <a href="<?= url('projects.php') ?>" class="btn btn-ghost btn-lg">See our work</a>
+        <a href="<?= url('contact.php') ?>" class="btn btn-primary btn-lg">Start a project <i class="ri-arrow-right-line"></i></a>
+        <a href="<?= url('projects.php') ?>" class="btn btn-ghost btn-lg">View our work</a>
       </div>
-      <div class="hero-meta mono hero-in">
-        <span><i class="ri-map-pin-2-line"></i> <?= e(setting('offices')) ?></span>
-        <span><i class="ri-time-line"></i> Replies &lt; 24h</span>
+      <div class="hero-meta hero-in">
+        <span><i class="ri-map-pin-line"></i> <?= e(setting('offices')) ?></span>
+        <span><i class="ri-time-line"></i> Replies within 24 hours</span>
       </div>
     </div>
 
     <div class="hero-visual hero-in" aria-hidden="true">
-      <div class="term card">
-        <div class="term-bar">
-          <span></span><span></span><span></span>
-          <em class="mono">bisoft@core:~/pipeline</em>
-        </div>
-        <pre class="term-body mono" id="termBody"></pre>
+      <div class="orbit">
+        <span class="ring r1"></span>
+        <span class="ring r2"><i></i></span>
+        <span class="ring r3"><i></i><i></i></span>
+        <div class="orbit-core"><img src="<?= asset('img/logo-mark.svg') ?>" alt=""></div>
       </div>
-      <div class="float-card card kpi-card">
-        <small class="mono">REVENUE FORECAST</small>
+      <div class="glass g1">
+        <small>Revenue forecast</small>
         <strong>+38.4%</strong>
-        <svg viewBox="0 0 120 40" class="spark"><path d="M0 34 L15 30 L30 32 L45 22 L60 25 L75 15 L90 18 L105 8 L120 4"/></svg>
+        <svg viewBox="0 0 120 36" class="spark"><path d="M0 30 C15 28 22 31 34 24 S52 22 62 17 S84 15 94 9 S110 6 120 3"/></svg>
       </div>
-      <div class="float-card card sys-card">
-        <small class="mono">DEPLOY</small>
-        <span class="ok"><i class="ri-checkbox-circle-fill"></i> build #2481 passed</span>
-        <div class="bars"><i style="--v:.6"></i><i style="--v:.9"></i><i style="--v:.4"></i><i style="--v:.75"></i><i style="--v:1"></i><i style="--v:.55"></i></div>
+      <div class="glass g2">
+        <small>Systems delivered</small>
+        <strong>150<em>+</em></strong>
+        <span class="g2-sub">across Kenya &amp; the US</span>
       </div>
     </div>
   </div>
-  <a href="#stack" class="scroll-hint mono" aria-label="Scroll down"><span></span>scroll</a>
 </section>
 
 <!-- ============ TECH MARQUEE ============ -->
@@ -65,7 +61,7 @@ require __DIR__ . '/includes/header.php';
 <section class="marquee" id="stack" aria-label="Technologies we use">
   <div class="marquee-track">
     <?php for ($i = 0; $i < 2; $i++): foreach ($tech as $t): ?>
-      <span class="mono" <?= $i ? 'aria-hidden="true"' : '' ?>><i class="ri-hashtag"></i><?= e($t) ?></span>
+      <span <?= $i ? 'aria-hidden="true"' : '' ?>><?= e($t) ?></span>
     <?php endforeach; endfor; ?>
   </div>
 </section>
@@ -89,7 +85,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section">
   <div class="container">
     <div class="split-head">
-      <?php section_head('// capabilities', 'One partner for the whole stack.', 'Product engineering, data science and infrastructure under one roof — so nothing gets lost between vendors.'); ?>
+      <?php section_head('What we do', 'One partner for the whole stack.', 'Product engineering, data science and infrastructure under one roof — so nothing gets lost between vendors.'); ?>
       <a href="<?= url('services.php') ?>" class="btn btn-ghost reveal">All services <i class="ri-arrow-right-line"></i></a>
     </div>
     <div class="bento">
@@ -102,7 +98,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section data-section">
   <div class="container data-grid">
     <div>
-      <?php section_head('// data intelligence', 'From raw rows to real-time decisions.', 'We connect your scattered sources, model them properly and surface the numbers that matter — live, on any screen.'); ?>
+      <?php section_head('Data intelligence', 'From raw rows to real-time decisions.', 'We connect your scattered sources, model them properly and surface the numbers that matter — live, on any screen.'); ?>
       <ol class="pipeline mono reveal">
         <li><span>01</span> Ingest <em>ERP · POS · Excel · APIs</em></li>
         <li><span>02</span> Clean &amp; model <em>Python · SQL · dbt</em></li>
@@ -112,8 +108,8 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="dash card reveal" aria-hidden="true">
       <div class="dash-head">
-        <span class="mono">live_dashboard.bi</span>
-        <span class="status-pill"><i class="dot"></i><span class="mono">streaming</span></span>
+        <span>Sales overview</span>
+        <span class="live"><i></i>Live</span>
       </div>
       <div class="dash-kpis">
         <div><small class="mono">Orders</small><strong data-count="12840">0</strong></div>
@@ -123,8 +119,8 @@ require __DIR__ . '/includes/header.php';
       <svg class="dash-chart" viewBox="0 0 400 160" preserveAspectRatio="none">
         <defs>
           <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/>
-            <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+            <stop offset="0" stop-color="#d4af37" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
           </linearGradient>
         </defs>
         <g class="grid-lines"><path d="M0 40H400M0 80H400M0 120H400"/></g>
@@ -142,7 +138,7 @@ require __DIR__ . '/includes/header.php';
 <!-- ============ PROCESS ============ -->
 <section class="section">
   <div class="container">
-    <?php section_head('// protocol', 'How we ship.', 'A transparent, four-stage process with working software at every checkpoint.', 'center'); ?>
+    <?php section_head('Our process', 'How we ship.', 'A transparent, four-stage process with working software at every checkpoint.', 'center'); ?>
     <div class="process">
       <?php
       $steps = [
@@ -168,7 +164,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section">
   <div class="container">
     <div class="split-head">
-      <?php section_head('// selected work', 'Systems in production.', 'A few of the platforms we have designed, built and still support.'); ?>
+      <?php section_head('Selected work', 'Systems in production.', 'A few of the platforms we have designed, built and still support.'); ?>
       <a href="<?= url('projects.php') ?>" class="btn btn-ghost reveal">All projects <i class="ri-arrow-right-line"></i></a>
     </div>
     <div class="project-grid">
@@ -183,7 +179,7 @@ require __DIR__ . '/includes/header.php';
 <!-- ============ PRICING ============ -->
 <section class="section">
   <div class="container">
-    <?php section_head('// pricing', 'Transparent starting points.', 'Every project gets a detailed, fixed quote after a free consultation.', 'center'); ?>
+    <?php section_head('Pricing', 'Transparent starting points.', 'Every project gets a detailed, fixed quote after a free consultation.', 'center'); ?>
     <?php pricing_cards(); ?>
   </div>
 </section>
@@ -193,7 +189,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section">
   <div class="container">
     <div class="split-head">
-      <?php section_head('// insights', 'Notes from the build log.'); ?>
+      <?php section_head('Insights', 'Notes from the build log.'); ?>
       <a href="<?= url('blog.php') ?>" class="btn btn-ghost reveal">All articles <i class="ri-arrow-right-line"></i></a>
     </div>
     <div class="post-grid">

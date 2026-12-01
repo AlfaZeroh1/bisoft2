@@ -57,7 +57,7 @@ if (is_post()) {
 
 $pageTitle = 'Contact';
 require __DIR__ . '/includes/header.php';
-page_hero('// contact', 'Let’s build something remarkable.', 'Tell us about your project. A real engineer replies within 24 hours.', ['contact' => null]);
+page_hero('Contact', 'Let’s build something remarkable.', 'Tell us about your project. A real engineer replies within 24 hours.', ['contact' => null]);
 ?>
 <section class="section pt-0">
   <div class="container contact-grid">
@@ -78,7 +78,7 @@ page_hero('// contact', 'Let’s build something remarkable.', 'Tell us about yo
 
     <form class="card contact-form reveal" method="post" data-ajax action="<?= url('contact.php') ?>" novalidate>
       <?= csrf_field() ?>
-      <div class="form-head mono"><span>new_message.txt</span><span class="status-pill"><i class="dot"></i>secure</span></div>
+      <div class="form-head"><h3>Tell us about your project</h3><span class="mono">Reply within 24 hours</span></div>
       <?php foreach (flashes() as $f): ?><div class="alert alert-<?= e($f['type']) ?>"><?= e($f['msg']) ?></div><?php endforeach; ?>
       <?php if ($errors): ?><div class="alert alert-error"><?= e(implode(' ', $errors)) ?></div><?php endif; ?>
       <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>

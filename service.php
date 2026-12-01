@@ -9,7 +9,7 @@ $others = rows('SELECT * FROM services WHERE status = 1 AND id <> ? ORDER BY sor
 $pageTitle = $s['title'];
 $pageDesc  = $s['excerpt'];
 require __DIR__ . '/includes/header.php';
-page_hero('// service', $s['title'], (string)$s['excerpt'], ['services' => url('services.php'), $s['slug'] => null]);
+page_hero('Service', $s['title'], (string)$s['excerpt'], ['services' => url('services.php'), $s['slug'] => null]);
 ?>
 <section class="section pt-0">
   <div class="container detail-grid">
@@ -30,7 +30,7 @@ page_hero('// service', $s['title'], (string)$s['excerpt'], ['services' => url('
 <?php if ($others): ?>
 <section class="section">
   <div class="container">
-    <?php section_head('// related', 'Other capabilities'); ?>
+    <?php section_head('Related', 'Other capabilities'); ?>
     <div class="bento three"><?php foreach ($others as $i => $o) service_card($o, $i + 1); ?></div>
   </div>
 </section>

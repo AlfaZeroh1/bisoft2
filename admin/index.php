@@ -29,7 +29,7 @@ admin_header('Dashboard', 'dashboard');
 ?>
 <div class="welcome panel">
   <div>
-    <p class="mono tiny muted">// <?= date('l, j F Y') ?></p>
+    <p class="mono tiny muted"><?= date('l, j F Y') ?></p>
     <h2><?= $greet ?>, <?= e(explode(' ', $user['name'])[0]) ?>.</h2>
     <p class="muted">Here is what is happening on <?= e(setting('site_name')) ?>.</p>
   </div>
@@ -98,20 +98,20 @@ admin_header('Dashboard', 'dashboard');
 <script>
 window.addEventListener('DOMContentLoaded', function () {
   if (!window.Chart) return;
-  Chart.defaults.color = '#8b93a7';
+  Chart.defaults.color = '#a49d8f';
   Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
-  Chart.defaults.borderColor = 'rgba(255,255,255,.06)';
+  Chart.defaults.borderColor = 'rgba(232,214,170,.07)';
   const days = <?= json_encode(array_map(fn($d) => date('M j', strtotime($d)), array_keys($days))) ?>;
   const msgs = <?= json_encode(array_column(array_values($days), 0)) ?>;
   const subs = <?= json_encode(array_column(array_values($days), 1)) ?>;
   const ctx = document.getElementById('activityChart').getContext('2d');
   const g = ctx.createLinearGradient(0, 0, 0, 260);
-  g.addColorStop(0, 'rgba(34,211,238,.35)'); g.addColorStop(1, 'rgba(34,211,238,0)');
+  g.addColorStop(0, 'rgba(212,175,55,.3)'); g.addColorStop(1, 'rgba(212,175,55,0)');
   new Chart(ctx, {
     type: 'line',
     data: { labels: days, datasets: [
-      { label: 'Enquiries', data: msgs, borderColor: '#22d3ee', backgroundColor: g, fill: true, cubicInterpolationMode: 'monotone', pointRadius: 0, borderWidth: 2 },
-      { label: 'Subscribers', data: subs, borderColor: '#a855f7', cubicInterpolationMode: 'monotone', pointRadius: 0, borderWidth: 2, borderDash: [5, 5] }
+      { label: 'Enquiries', data: msgs, borderColor: '#d4af37', backgroundColor: g, fill: true, cubicInterpolationMode: 'monotone', pointRadius: 0, borderWidth: 2 },
+      { label: 'Subscribers', data: subs, borderColor: '#8a7a5a', cubicInterpolationMode: 'monotone', pointRadius: 0, borderWidth: 2, borderDash: [5, 5] }
     ]},
     options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       plugins: { legend: { labels: { boxWidth: 10, usePointStyle: true } } },
@@ -121,7 +121,7 @@ window.addEventListener('DOMContentLoaded', function () {
   if (sc) new Chart(sc, {
     type: 'doughnut',
     data: { labels: <?= json_encode(array_column($byService, 's')) ?>, datasets: [{ data: <?= json_encode(array_map('intval', array_column($byService, 'n'))) ?>,
-      backgroundColor: ['#22d3ee', '#6366f1', '#a855f7', '#c026d3', '#a3e635', '#f59e0b'], borderWidth: 0 }] },
+      backgroundColor: ['#d4af37', '#f0d68a', '#a67c25', '#6e5a32', '#e7dcc0', '#4a4030'], borderWidth: 0 }] },
     options: { maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true } } } }
   });
 });

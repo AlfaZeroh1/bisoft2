@@ -44,15 +44,15 @@ $flashes = flashes();
 <meta name="robots" content="noindex, nofollow">
 <title>Sign in · <?= e(setting('site_name', 'Bisoft')) ?> CMS</title>
 <link rel="icon" href="<?= asset('img/favicon.svg') ?>" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
 <link rel="stylesheet" href="<?= url('admin/assets/admin.css') ?>">
 </head>
 <body class="auth">
   <div class="auth-card">
-    <img src="<?= asset('img/logo.svg') ?>" alt="Bisoft Systems" class="auth-logo">
+    <img src="<?= asset('img/logo-stacked.svg') ?>" alt="Bisoft Systems" class="auth-logo">
     <h1>Control panel</h1>
-    <p class="muted mono tiny">// authenticate to continue</p>
+    <p class="muted">Sign in to manage your website.</p>
     <?php foreach ($flashes as $f): ?><div class="alert alert-<?= e($f['type']) ?>"><?= e($f['msg']) ?></div><?php endforeach; ?>
     <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
     <form method="post" class="stack">

@@ -12,7 +12,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <section class="page-hero post-hero">
   <div class="container narrow">
-    <nav class="crumbs mono"><a href="<?= url() ?>">~</a><span>/</span><a href="<?= url('blog.php') ?>">insights</a><span>/</span><span class="here"><?= e($p['slug']) ?></span></nav>
+    <nav class="crumbs mono"><a href="<?= url() ?>">Home</a><span>/</span><a href="<?= url('blog.php') ?>">insights</a><span>/</span><span class="here"><?= e($p['slug']) ?></span></nav>
     <div class="meta mono reveal">
       <span class="tag"><?= e($p['category'] ?: 'Insight') ?></span>
       <span><?= fmt_date($p['published_at']) ?></span>
@@ -39,7 +39,7 @@ require __DIR__ . '/includes/header.php';
 <?php if ($related): ?>
 <section class="section">
   <div class="container">
-    <?php section_head('// keep reading', 'Related insights'); ?>
+    <?php section_head('Keep reading', 'Related insights'); ?>
     <div class="post-grid"><?php foreach ($related as $r) post_card($r); ?></div>
   </div>
 </section>

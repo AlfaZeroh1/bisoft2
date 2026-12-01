@@ -53,12 +53,12 @@ if (!$locked && !$error && is_post()) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install · Bisoft CMS</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin/assets/admin.css">
 </head>
 <body class="auth">
   <div class="auth-card">
-    <img src="assets/img/logo.svg" alt="Bisoft Systems" class="auth-logo">
+    <img src="assets/img/logo-stacked.svg" alt="Bisoft Systems" class="auth-logo">
     <h1>Install the CMS</h1>
     <?php if ($locked): ?>
       <div class="alert alert-info">Already installed. Delete <code>install.php</code> from the server, then <a href="admin/login.php">sign in</a>.</div>

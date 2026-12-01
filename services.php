@@ -6,7 +6,7 @@ $services = rows('SELECT * FROM services WHERE status = 1 ORDER BY sort_order, i
 
 $pageTitle = 'Services';
 require __DIR__ . '/includes/header.php';
-page_hero('// services', 'Engineering across the full stack.', 'Software, data and infrastructure — designed together, delivered by one accountable team.', ['services' => null]);
+page_hero('Services', 'Engineering across the full stack.', 'Software, data and infrastructure — designed together, delivered by one accountable team.', ['services' => null]);
 ?>
 <section class="section pt-0">
   <div class="container">

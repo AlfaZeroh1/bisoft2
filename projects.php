@@ -7,7 +7,7 @@ $categories = array_values(array_unique(array_filter(array_column($projects, 'ca
 
 $pageTitle = 'Our Work';
 require __DIR__ . '/includes/header.php';
-page_hero('// portfolio', 'Systems we have shipped.', 'Platforms, pipelines and products running in production for our clients.', ['work' => null]);
+page_hero('Portfolio', 'Systems we have shipped.', 'Platforms, pipelines and products running in production for our clients.', ['work' => null]);
 ?>
 <section class="section pt-0">
   <div class="container">

@@ -51,6 +51,18 @@ location ~ ^/assets/uploads/.*\.php$ { deny all; }
 error_page 404 /404.php;
 ```
 
-## Logo files
-`assets/img/logo.svg` (light text, for dark backgrounds), `logo-dark-text.svg` (for light
-backgrounds), `logo-mark.svg` (icon only) and `favicon.svg`.
+## Logo files (`assets/img/`)
+| File | Use |
+|---|---|
+| `logo.svg` | Horizontal logo, gold — for dark backgrounds (site header/footer) |
+| `logo-dark-text.svg` | Horizontal logo with dark lettering — for light backgrounds, letterheads |
+| `logo-stacked.svg` / `logo-stacked-light.svg` | Stacked logo (mark above the name) for dark / light backgrounds |
+| `logo-mark.svg`, `favicon.svg` | The iB monogram on its own |
+| `logo-stacked-1600.png`, `logo-mark-512.png` | High-res PNGs for social profiles, WhatsApp, documents |
+| `og-image.png` | 1200×630 preview image shown when the site is shared on social media |
+
+All lettering is converted to outlines, so the SVGs look identical everywhere without fonts installed.
+
+## Headline accents
+In **Site settings**, wrap words in asterisks to set them in the gold italic accent,
+e.g. `We engineer software that *thinks in data*.`

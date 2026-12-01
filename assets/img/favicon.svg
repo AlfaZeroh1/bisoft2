@@ -1,18 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="bsg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#22D3EE"/>
-      <stop offset=".5" stop-color="#6366F1"/>
-      <stop offset="1" stop-color="#C026D3"/>
-    </linearGradient>
-  </defs>
-  <!-- hex shell with an open data port on the right -->
-  <path d="M56.5 24V17.5L32 3.5 7.5 17.5v29L32 60.5l24.5-14V40" stroke="url(#bsg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- angular B drawn as circuit traces -->
-  <path d="M22 17v30M22 17h11l6 6-6 7H22m0 0h13l6 7-6 10H22" stroke="url(#bsg)" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
-  <!-- trace leaving through the port -->
-  <path d="M41 37h9l6.5-5" stroke="url(#bsg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="56.5" cy="32" r="3" fill="#22D3EE"/>
-  <rect x="19" y="14" width="6" height="6" fill="#22D3EE"/>
-  <rect x="19" y="44" width="6" height="6" fill="#A855F7"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 100"><defs>
+  <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F7E7A6"/>
+    <stop offset=".28" stop-color="#E2BE5C"/>
+    <stop offset=".5" stop-color="#B8892B"/>
+    <stop offset=".72" stop-color="#E9CB72"/>
+    <stop offset="1" stop-color="#9A6E1E"/>
+  </linearGradient></defs>
+  <linearGradient id="gmu" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="96" y2="96">
+    <stop offset="0" stop-color="#F7E7A6"/><stop offset=".3" stop-color="#E2BE5C"/><stop offset=".52" stop-color="#B8892B"/>
+    <stop offset=".74" stop-color="#EDD07A"/><stop offset="1" stop-color="#9A6E1E"/></linearGradient>
+  <mask id="gmm"><rect x="-10" y="-10" width="130" height="130" fill="#fff"/>
+    <path d="M3 97 C24 73 58 55 108 50.5 C70 60.5 36 77 3 97 Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/></mask>
+  <g fill="url(#gmu)">
+    <g mask="url(#gmm)">
+      <rect x="16" y="11" width="16" height="14" rx="1"/>
+      <rect x="16" y="30" width="16" height="59" rx="1"/>
+      <path fill-rule="evenodd" d="M36 11H61C77 11 85 19.5 85 30.5C85 38.5 80.5 44.5 73.5 47.3C83.5 49.8 90 57.5 90 68C90 80.5 80.5 89 64 89H30V30H36Z
+        M44 23V40H60C66.5 40 70 36.6 70 31.5C70 26.4 66.5 23 60 23Z
+        M44 52V77H63C70.5 77 74.5 73 74.5 64.5C74.5 56.5 70.5 52 63 52Z"/>
+    </g>
+    <path d="M3 97 C24 73 58 55 108 50.5 C70 60.5 36 77 3 97 Z"/>
+  </g></svg>

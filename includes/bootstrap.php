@@ -123,6 +123,12 @@ function e($s): string
     return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/** Escapes text and turns *word* into an accented <em>word</em> (used in headlines). */
+function emph(?string $s): string
+{
+    return preg_replace('/\*([^*]+)\*/', '<em>$1</em>', e($s));
+}
+
 function redirect(string $to): void
 {
     header('Location: ' . $to);

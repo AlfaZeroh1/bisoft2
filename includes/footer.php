@@ -24,13 +24,13 @@ $wa = preg_replace('/\D/', '', setting('whatsapp'));
           </form>
         </div>
         <div class="footer-col">
-          <h4 class="mono">// Services</h4>
+          <h4>Services</h4>
           <?php foreach ($footerServices as $s): ?>
             <a href="<?= url('service.php?slug=' . urlencode($s['slug'])) ?>"><?= e($s['title']) ?></a>
           <?php endforeach; ?>
         </div>
         <div class="footer-col">
-          <h4 class="mono">// Company</h4>
+          <h4>Company</h4>
           <a href="<?= url('about.php') ?>">About us</a>
           <a href="<?= url('projects.php') ?>">Our work</a>
           <a href="<?= url('pricing.php') ?>">Pricing</a>
@@ -41,7 +41,7 @@ $wa = preg_replace('/\D/', '', setting('whatsapp'));
           <?php endforeach; ?>
         </div>
         <div class="footer-col">
-          <h4 class="mono">// Connect</h4>
+          <h4>Connect</h4>
           <a href="tel:<?= e(preg_replace('/\s+/', '', setting('phone'))) ?>"><i class="ri-phone-line"></i> <?= e(setting('phone')) ?></a>
           <a href="mailto:<?= e(setting('email')) ?>"><i class="ri-mail-line"></i> <?= e(setting('email')) ?></a>
           <span><i class="ri-map-pin-line"></i> <?= e(setting('address')) ?></span>
@@ -52,9 +52,8 @@ $wa = preg_replace('/\D/', '', setting('whatsapp'));
           </div>
         </div>
       </div>
-      <div class="footer-giant" aria-hidden="true">BISOFT</div>
       <div class="footer-bottom mono">
-        <span>© <?= date('Y') ?> <?= e(setting('site_name')) ?> Limited. All systems nominal.</span>
+        <span>© <?= date('Y') ?> <?= e(setting('site_name')) ?> Limited. All rights reserved.</span>
         <span><?= e(setting('offices')) ?></span>
       </div>
     </div>

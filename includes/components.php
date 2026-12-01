@@ -8,13 +8,13 @@ function page_hero(string $eyebrow, string $title, string $sub = '', array $crum
   <section class="page-hero">
     <div class="container">
       <nav class="crumbs mono" aria-label="Breadcrumb">
-        <a href="<?= url() ?>">~</a>
+        <a href="<?= url() ?>">Home</a>
         <?php foreach ($crumbs as $label => $href): ?>
           <span>/</span><?php if ($href): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php else: ?><span class="here"><?= e($label) ?></span><?php endif; ?>
         <?php endforeach; ?>
       </nav>
       <span class="eyebrow reveal"><?= e($eyebrow) ?></span>
-      <h1 class="display reveal"><?= e($title) ?></h1>
+      <h1 class="display reveal"><?= emph($title) ?></h1>
       <?php if ($sub): ?><p class="lead reveal"><?= e($sub) ?></p><?php endif; ?>
     </div>
   </section>
@@ -24,7 +24,7 @@ function section_head(string $eyebrow, string $title, string $sub = '', string $
 { ?>
   <div class="section-head <?= $align === 'center' ? 'center' : '' ?>">
     <span class="eyebrow reveal"><?= e($eyebrow) ?></span>
-    <h2 class="h2 reveal"><?= e($title) ?></h2>
+    <h2 class="h2 reveal"><?= emph($title) ?></h2>
     <?php if ($sub): ?><p class="lead reveal"><?= e($sub) ?></p><?php endif; ?>
   </div>
 <?php }
@@ -121,7 +121,7 @@ function testimonials_block(): void
     if (!$items) return; ?>
   <section class="section testimonials">
     <div class="container">
-      <?php section_head('// client signal', 'What our clients say', 'Real teams, real systems in production.', 'center'); ?>
+      <?php section_head('Testimonials', 'What our clients say', 'Real teams, real systems in production.', 'center'); ?>
     </div>
     <div class="t-marquee" data-marquee>
       <div class="t-track">
@@ -146,7 +146,7 @@ function faq_block(): void
     if (!$faqs) return; ?>
   <section class="section">
     <div class="container faq-wrap">
-      <?php section_head('// faq', 'Questions, answered.', 'Can’t find what you need? Message us — a human replies within 24 hours.'); ?>
+      <?php section_head('FAQ', 'Questions, answered.', 'Can’t find what you need? Message us — a human replies within 24 hours.'); ?>
       <div class="faq-list">
         <?php foreach ($faqs as $i => $f): ?>
           <details class="faq reveal" <?= $i === 0 ? 'open' : '' ?>>
@@ -165,8 +165,8 @@ function cta_block(): void
     <div class="container">
       <div class="cta-panel reveal">
         <div class="cta-lines" aria-hidden="true"></div>
-        <span class="eyebrow">// ready when you are</span>
-        <h2 class="h2"><?= e(setting('cta_title')) ?></h2>
+        <span class="eyebrow">Ready when you are</span>
+        <h2 class="h2"><?= emph(setting('cta_title')) ?></h2>
         <p class="lead"><?= e(setting('cta_body')) ?></p>
         <div class="btn-row">
           <a href="<?= url('contact.php') ?>" class="btn btn-primary">Book a free consultation <i class="ri-arrow-right-up-line"></i></a>
@@ -185,8 +185,8 @@ function not_found(string $what = 'Page'): void
   <section class="page-hero center">
     <div class="container">
       <span class="eyebrow">error 404</span>
-      <h1 class="display glitch" data-text="404">404</h1>
-      <p class="lead"><?= e($what) ?> not found. The packet was lost somewhere in transit.</p>
+      <h1 class="display big-404">404</h1>
+      <p class="lead"><?= e($what) ?> not found. It may have moved, or the link is out of date.</p>
       <a href="<?= url() ?>" class="btn btn-primary">Return home</a>
     </div>
   </section>

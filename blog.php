@@ -21,7 +21,7 @@ $cats  = rows("SELECT category, COUNT(*) n FROM posts WHERE status = 1 AND publi
 
 $pageTitle = 'Insights';
 require __DIR__ . '/includes/header.php';
-page_hero('// insights', 'Notes from the build log.', 'Engineering, data and security thinking from the Bisoft team.', ['insights' => null]);
+page_hero('Insights', 'Notes from the build log.', 'Engineering, data and security thinking from the Bisoft team.', ['insights' => null]);
 ?>
 <section class="section pt-0">
   <div class="container">
@@ -33,7 +33,7 @@ page_hero('// insights', 'Notes from the build log.', 'Engineering, data and sec
         <?php endforeach; ?>
       </div>
       <form class="search" action="<?= url('blog.php') ?>">
-        <i class="ri-search-line"></i><input name="q" value="<?= e($search) ?>" placeholder="grep articles…" aria-label="Search articles">
+        <i class="ri-search-line"></i><input name="q" value="<?= e($search) ?>" placeholder="Search articles…" aria-label="Search articles">
       </form>
     </div>
     <?php if ($posts): ?>

@@ -8,7 +8,7 @@ if (!$p) not_found('Page');
 $pageTitle = $p['title'];
 $pageDesc  = $p['meta_description'] ?: excerpt($p['body']);
 require __DIR__ . '/includes/header.php';
-page_hero('// ' . $p['slug'], $p['title'], '', [$p['slug'] => null]);
+page_hero('Information', $p['title'], '', [$p['slug'] => null]);
 ?>
 <section class="section pt-0">
   <div class="container narrow"><article class="prose"><?= $p['body'] ?></article></div>

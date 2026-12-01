@@ -9,7 +9,7 @@ $more = rows('SELECT * FROM projects WHERE status = 1 AND id <> ? ORDER BY is_fe
 $pageTitle = $p['title'];
 $pageDesc  = $p['excerpt'];
 require __DIR__ . '/includes/header.php';
-page_hero('// case study · ' . strtolower((string)$p['category']), $p['title'], (string)$p['excerpt'], ['work' => url('projects.php'), $p['slug'] => null]);
+page_hero('Case study' . ($p['category'] ? ' · ' . $p['category'] : ''), $p['title'], (string)$p['excerpt'], ['work' => url('projects.php'), $p['slug'] => null]);
 ?>
 <section class="section pt-0">
   <div class="container detail-grid">
@@ -37,7 +37,7 @@ page_hero('// case study · ' . strtolower((string)$p['category']), $p['title'],
 <?php if ($more): ?>
 <section class="section">
   <div class="container">
-    <?php section_head('// more work', 'Keep exploring'); ?>
+    <?php section_head('More work', 'Keep exploring'); ?>
     <div class="project-grid"><?php foreach ($more as $m) project_card($m); ?></div>
   </div>
 </section>
