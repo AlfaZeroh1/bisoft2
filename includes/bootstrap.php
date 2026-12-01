@@ -103,7 +103,22 @@ function base_url(): string
 
 function url(string $path = ''): string
 {
-    return base_url() . '/' . ltrim($path, '/');
+    return base_url() . '/' . pretty_path(ltrim($path, '/'));
+}
+
+/**
+ * Turns public "file.php" links into the clean URLs served by .htaccess:
+ *   about.php -> about,  service.php?slug=x -> services/x,  project.php?slug=x -> projects/x,
+ *   post.php?slug=x -> blog/x,  page.php?slug=x -> x,  index.php -> (site root).
+ * Admin links are left as they are.
+ */
+function pretty_path(string $p): string
+{
+    if ($p === '' || strpos($p, 'admin/') === 0 || strpos($p, 'assets/') === 0) return $p;
+    $prefix = ['service' => 'services/', 'project' => 'projects/', 'post' => 'blog/', 'page' => ''];
+    if (preg_match('~^(service|project|post|page)\.php\?slug=([^&#]+)$~', $p, $m)) return $prefix[$m[1]] . $m[2];
+    if (preg_match('~^index\.php(?=$|\?)~', $p)) return substr($p, 9);
+    return preg_replace('~^([a-z0-9_-]+)\.php(?=$|[?#])~i', '$1', $p);
 }
 
 function asset(string $path): string

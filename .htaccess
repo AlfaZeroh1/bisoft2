@@ -1,9 +1,51 @@
-Options -Indexes
+Options -Indexes -MultiViews
 DirectoryIndex index.php
 
-<FilesMatch "^(config\.php|.*\.sql)$">
+<FilesMatch "^(config\.php|.*\.sql|README\.md)$">
   Require all denied
 </FilesMatch>
 
 # If the site lives in a sub-folder, prefix this path, e.g. /bisoft-web/404.php
 ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # BASE = the folder the site lives in ("/" on bisofts.com, "/bisoft/" in a sub-folder)
+  RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+  RewriteRule ^(.*)$ - [E=BASE:%1]
+
+  # Hide dot-files and folders (.git, .env …) but keep .well-known for SSL certificates
+  RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+
+  # ---- 301: old .php addresses -> clean addresses (browser requests only) ----
+  RewriteCond %{THE_REQUEST} ^GET\s[^?\s]*/service\.php\?slug=([^&\s]+)
+  RewriteRule ^service\.php$ %{ENV:BASE}services/%1 [R=301,L,NE,QSD]
+  RewriteCond %{THE_REQUEST} ^GET\s[^?\s]*/project\.php\?slug=([^&\s]+)
+  RewriteRule ^project\.php$ %{ENV:BASE}projects/%1 [R=301,L,NE,QSD]
+  RewriteCond %{THE_REQUEST} ^GET\s[^?\s]*/post\.php\?slug=([^&\s]+)
+  RewriteRule ^post\.php$ %{ENV:BASE}blog/%1 [R=301,L,NE,QSD]
+  RewriteCond %{THE_REQUEST} ^GET\s[^?\s]*/page\.php\?slug=([^&\s]+)
+  RewriteRule ^page\.php$ %{ENV:BASE}%1 [R=301,L,NE,QSD]
+  RewriteCond %{THE_REQUEST} ^GET\s[^?\s]*/index\.php[?\s]
+  RewriteRule ^index\.php$ %{ENV:BASE} [R=301,L]
+  RewriteCond %{THE_REQUEST} ^GET\s[^?\s]*\.php[?\s]
+  RewriteRule ^(about|services|projects|blog|pricing|contact)\.php$ %{ENV:BASE}$1 [R=301,L]
+
+  # ---- real files and folders are served as they are ----
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # ---- clean addresses -> PHP files ----
+  RewriteRule ^services/([^/]+)/?$ service.php?slug=$1 [L,QSA]
+  RewriteRule ^projects/([^/]+)/?$ project.php?slug=$1 [L,QSA]
+  RewriteRule ^blog/([^/]+)/?$     post.php?slug=$1    [L,QSA]
+
+  # /about -> about.php (also works for /admin/login etc.)
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^(.+)$ $1.php [L]
+
+  # Anything else with a single word, e.g. /privacy-policy -> CMS page (shows the 404 page if none)
+  RewriteRule ^([A-Za-z0-9_-]+)/?$ page.php?slug=$1 [L,QSA]
+</IfModule>
