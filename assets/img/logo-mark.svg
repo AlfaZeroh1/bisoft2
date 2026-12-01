@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bsg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset=".5" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#C026D3"/>
+    </linearGradient>
+  </defs>
+  <!-- hex shell with an open data port on the right -->
+  <path d="M56.5 24V17.5L32 3.5 7.5 17.5v29L32 60.5l24.5-14V40" stroke="url(#bsg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- angular B drawn as circuit traces -->
+  <path d="M22 17v30M22 17h11l6 6-6 7H22m0 0h13l6 7-6 10H22" stroke="url(#bsg)" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- trace leaving through the port -->
+  <path d="M41 37h9l6.5-5" stroke="url(#bsg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="56.5" cy="32" r="3" fill="#22D3EE"/>
+  <rect x="19" y="14" width="6" height="6" fill="#22D3EE"/>
+  <rect x="19" y="44" width="6" height="6" fill="#A855F7"/>
+</svg>
