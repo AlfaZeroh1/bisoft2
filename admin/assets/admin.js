@@ -115,6 +115,11 @@
     if (confirm('Delete this item permanently?')) rowOp('delete', b.dataset.deleteId);
   }));
 
+  /* confirm before submitting dangerous forms */
+  $$('form[data-confirm]').forEach(f => f.addEventListener('submit', e => {
+    if (!confirm(f.dataset.confirm)) e.preventDefault();
+  }));
+
   /* settings tabs */
   const tabs = $('[data-tabs]');
   if (tabs) {

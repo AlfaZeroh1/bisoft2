@@ -3,7 +3,7 @@
  * Admin chrome: sidebar, top bar, footer.
  */
 
-function admin_header(string $title, string $active = ''): void
+function admin_header(string $title, string $active = '', array $css = []): void
 {
     $u = current_user();
     $unread = (int)val('SELECT COUNT(*) FROM messages WHERE is_read = 0');
@@ -13,6 +13,9 @@ function admin_header(string $title, string $active = ''): void
             'messages'  => ['Inbox', 'ri-inbox-2-line', url('admin/messages.php'), $unread],
         ],
         'Content' => [],
+        'Finance' => [
+            'invoices' => ['Invoices', 'ri-file-list-3-line', url('admin/invoices.php')],
+        ],
         'Audience' => [
             'subscribers' => ['Subscribers', 'ri-mail-star-line', url('admin/subscribers.php')],
         ],
@@ -24,7 +27,7 @@ function admin_header(string $title, string $active = ''): void
     foreach (entities() as $key => $ent) {
         $groups['Content'][$key] = [$ent['label'], $ent['icon'], url('admin/manage.php?type=' . $key)];
     }
-    if (($u['role'] ?? '') !== 'admin') unset($groups['System']);
+    if (($u['role'] ?? '') !== 'admin') unset($groups['System'], $groups['Finance']);
     ?><!doctype html>
 <html lang="en">
 <head>
@@ -39,6 +42,7 @@ function admin_header(string $title, string $active = ''): void
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
   <link rel="stylesheet" href="<?= url('admin/assets/admin.css') ?>?v=<?= @filemtime(ROOT . '/admin/assets/admin.css') ?>">
+  <?php foreach ($css as $href): ?><link rel="stylesheet" href="<?= e($href) ?>"><?php endforeach; ?>
 </head>
 <body class="admin">
 <aside class="sidebar" id="sidebar">
@@ -87,12 +91,19 @@ function admin_header(string $title, string $active = ''): void
     <?php endforeach;
 }
 
-function admin_footer(): void
+function admin_footer(array $scripts = []): void
 { ?>
   </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
 <script src="<?= url('admin/assets/admin.js') ?>?v=<?= @filemtime(ROOT . '/admin/assets/admin.js') ?>"></script>
+<?php foreach ($scripts as $src): ?><script src="<?= e($src) ?>"></script><?php endforeach; ?>
 </body>
 </html>
 <?php }
+
+/** URL of a file in admin/assets with a cache-busting version. */
+function admin_asset(string $file): string
+{
+    return url('admin/assets/' . $file) . '?v=' . @filemtime(ROOT . '/admin/assets/' . $file);
+}

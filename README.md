@@ -51,6 +51,24 @@ location ~ ^/assets/uploads/.*\.php$ { deny all; }
 error_page 404 /404.php;
 ```
 
+## Invoice generator (Admin → Finance → Invoices)
+
+Admins can create invoices, proforma invoices and quotations: choose the currency, write a headline and
+details, add the client and build a bill of quantities (items, units, quantities, rates and section
+headings — you can paste rows straight from Excel). Discount, tax, payments and the balance are worked
+out automatically, and each document can be printed or downloaded as a PDF.
+
+* **Every change is kept.** Each save, status change or payment becomes a new version in
+  `invoice_revisions` with a list of what changed, who changed it and a full copy of the document.
+  Old versions can be opened from the History panel.
+* **Saved copies.** Each version is also written as a standalone HTML file to `storage/invoices/`
+  (blocked from the web, ignored by git). Make the folder writable by the web server:
+  `sudo chown -R www-data:www-data storage`
+* **Tables** are created automatically the first time Invoices is opened. If your MySQL user can't
+  create tables, import `database/invoices.sql` instead.
+* **Defaults** (company details, KRA PIN, bank/M-Pesa details, terms, tax, number prefix) live in
+  Site settings → Invoices.
+
 ## Logo files (`assets/img/`)
 | File | Use |
 |---|---|

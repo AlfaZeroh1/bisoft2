@@ -5,6 +5,7 @@
 require_once dirname(__DIR__, 2) . '/includes/bootstrap.php';
 require_once __DIR__ . '/entities.php';
 require_once __DIR__ . '/layout.php';
+require_once __DIR__ . '/invoices.php';
 
 function current_user(): ?array
 {
