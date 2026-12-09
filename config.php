@@ -11,7 +11,7 @@ return [
 
     // Leave empty to auto-detect (works in a sub-folder such as /bisoft-web).
     // Or set explicitly, e.g. 'https://bisoftsystems.co.ke'
-    'base_url' => 'https://bisoftlive.duckdns.org/bisoft/',
+    'base_url' => 'https://bisofts.com',
 
     // Max upload size in MB for images added through the CMS.
     'max_upload_mb' => 5,
